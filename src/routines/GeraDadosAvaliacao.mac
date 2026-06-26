@@ -1,0 +1,44 @@
+GeraDadosAvaliacao
+ ; Rotina para popular Prova.Data.Avaliacao com os dados do desafio
+ do ##class(Prova.Data.Avaliacao).%KillExtent()
+ ;
+ ; Algoritimo - Teorica
+ do AddAvaliacao^GeraDadosAvaliacao(1,"Algoritimo","Teorica",5)
+ do AddAvaliacao^GeraDadosAvaliacao(2,"Algoritimo","Teorica",7)
+ do AddAvaliacao^GeraDadosAvaliacao(3,"Algoritimo","Teorica",2)
+ do AddAvaliacao^GeraDadosAvaliacao(4,"Algoritimo","Teorica",10)
+ ;
+ ; Infra - Teorica
+ do AddAvaliacao^GeraDadosAvaliacao(1,"Infra","Teorica",10)
+ do AddAvaliacao^GeraDadosAvaliacao(2,"Infra","Teorica",3)
+ do AddAvaliacao^GeraDadosAvaliacao(3,"Infra","Teorica",6)
+ do AddAvaliacao^GeraDadosAvaliacao(4,"Infra","Teorica",8)
+ ;
+ ; Java - Pratica
+ do AddAvaliacao^GeraDadosAvaliacao(1,"Java","Pratica",7)
+ do AddAvaliacao^GeraDadosAvaliacao(2,"Java","Pratica",9)
+ do AddAvaliacao^GeraDadosAvaliacao(3,"Java","Pratica",4)
+ do AddAvaliacao^GeraDadosAvaliacao(4,"Java","Pratica",1)
+ ;
+ write "Avaliacoes geradas com sucesso!",!
+ quit
+
+AddAvaliacao(pCodCandidato,pDisciplina,pTipo,pNota)
+ ; Busca o candidato pelo CodigoCandidato e cria a avaliacao vinculada
+ &sql(SELECT %ID INTO :candId FROM Prova_Data.Candidato WHERE CodigoCandidato = :pCodCandidato)
+ if SQLCODE '= 0 {
+  write "Candidato CodigoCandidato="_pCodCandidato_" nao encontrado!",!
+  quit
+ }
+ set cand = ##class(Prova.Data.Candidato).%OpenId(candId)
+ set av = ##class(Prova.Data.Avaliacao).%New()
+ set av.CodigoCandidato = pCodCandidato
+ set av.NomeDisciplina = pDisciplina
+ set av.Tipo = pTipo
+ set av.Nota = pNota
+ set av.Candidato = cand
+ set sc = av.%Save()
+ if $$$ISERR(sc) {
+  write "Erro ao salvar avaliacao "_pDisciplina_" candidato "_pCodCandidato_": "_$system.Status.GetErrorText(sc),!
+ }
+ quit

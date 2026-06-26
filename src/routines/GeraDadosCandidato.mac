@@ -1,0 +1,40 @@
+GeraDadosCandidato
+ ; Rotina para popular Prova.Data.Candidato com os dados do desafio
+ do ##class(Prova.Data.CandidatoCurso).%KillExtent()
+ do ##class(Prova.Data.Avaliacao).%KillExtent()
+ do ##class(Prova.Data.Candidato).%KillExtent()
+ ;
+ set c = ##class(Prova.Data.Candidato).%New()
+ set c.Nome = "Leonardo"
+ set c.Idade = 25
+ set c.Sexo = "Masculino"
+ set c.CodigoCandidato = 1
+ set sc = c.%Save()
+ if $$$ISERR(sc) { write "Erro ao salvar Leonardo: "_$system.Status.GetErrorText(sc),! }
+ ;
+ set c = ##class(Prova.Data.Candidato).%New()
+ set c.Nome = "Rodrigo"
+ set c.Idade = 43
+ set c.Sexo = "Masculino"
+ set c.CodigoCandidato = 2
+ set sc = c.%Save()
+ if $$$ISERR(sc) { write "Erro ao salvar Rodrigo: "_$system.Status.GetErrorText(sc),! }
+ ;
+ set c = ##class(Prova.Data.Candidato).%New()
+ set c.Nome = "Amanda"
+ set c.Idade = 34
+ set c.Sexo = "Feminino"
+ set c.CodigoCandidato = 3
+ set sc = c.%Save()
+ if $$$ISERR(sc) { write "Erro ao salvar Amanda: "_$system.Status.GetErrorText(sc),! }
+ ;
+ set c = ##class(Prova.Data.Candidato).%New()
+ set c.Nome = "Claudia"
+ set c.Idade = 27
+ set c.Sexo = "Feminino"
+ set c.CodigoCandidato = 4
+ set sc = c.%Save()
+ if $$$ISERR(sc) { write "Erro ao salvar Claudia: "_$system.Status.GetErrorText(sc),! }
+ ;
+ write "Candidatos gerados com sucesso!",!
+ quit
